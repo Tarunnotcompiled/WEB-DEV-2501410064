@@ -1,0 +1,466 @@
+:root {
+    --primary: #FF6B35;
+    --primary-dark: #E55A2B;
+    --secondary: #F7F7F7;
+    --text-main: #1A1A1A;
+    --text-muted: #6B7280;
+    --white: #FFFFFF;
+    --border: #E5E7EB;
+    --radius: 12px;
+    --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: var(--secondary);
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -40px;
+    padding: 0.5rem 0.75rem;
+    background: var(--primary);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 999px;
+    font-size: 0.875rem;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.logo {
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    color: var(--primary);
+}
+
+.search {
+    flex: 1;
+}
+
+.search input {
+    width: 100%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #f9fafb;
+    font-size: 0.9rem;
+}
+
+nav {
+    display: flex;
+    gap: 1rem;
+}
+
+nav a {
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--text-muted);
+    padding: 0.35rem 0.5rem;
+    border-radius: 999px;
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+nav a:hover {
+    background-color: var(--secondary);
+    color: var(--text-main);
+}
+
+.container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.hero {
+    background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%);
+    color: var(--white);
+    padding: 3.5rem 1.25rem;
+    text-align: center;
+}
+
+.hero-inner {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 0.95rem;
+    margin-bottom: 1.75rem;
+    opacity: 0.95;
+}
+
+.cta-group {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.location-input {
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    border: none;
+    font-size: 0.9rem;
+    min-width: 200px;
+}
+
+.btn-primary {
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    border: none;
+    background: var(--white);
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.75rem;
+}
+
+.categories {
+    background: var(--white);
+    padding: 2.5rem 0;
+    margin-top: 2.5rem;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+}
+
+.category-card {
+    background: var(--secondary);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.category-card:hover {
+    background: var(--border);
+    transform: translateY(-2px);
+}
+
+.category-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 0 auto 0.75rem;
+}
+
+.category-icon.indian { background: #FFE4C4; }
+.category-icon.pizza { background: #FFE4B5; }
+.category-icon.burger { background: #FFDEAD; }
+.category-icon.sushi { background: #F0E68C; }
+.category-icon.chinese { background: #DDA0DD; }
+.category-icon.dessert { background: #FFB6C1; }
+
+.category-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.restaurants-section {
+    padding: 2.5rem 0;
+}
+
+.restaurants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.restaurant-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: all 0.25s ease;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.restaurant-thumb {
+    width: 100%;
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+}
+
+.thumb-1 { background: linear-gradient(135deg, #FFB84D 0%, #FF9A3D 100%); }
+.thumb-2 { background: linear-gradient(135deg, #C85A54 0%, #9B4037 100%); }
+.thumb-3 { background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%); }
+.thumb-4 { background: linear-gradient(135deg, #F2994E 0%, #EB5757 100%); }
+.thumb-5 { background: linear-gradient(135deg, #A64D79 0%, #6C3483 100%); }
+.thumb-6 { background: linear-gradient(135deg, #F8B195 0%, #F67280 100%); }
+
+.restaurant-body {
+    padding: 1.25rem;
+}
+
+.restaurant-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.restaurant-cuisine {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.restaurant-rating {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+}
+
+.btn-outline {
+    width: 100%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+.offers-section {
+    padding: 2.5rem 0;
+}
+
+.offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+}
+
+.offer-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--primary);
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.offer-badge {
+    background: var(--primary);
+    color: var(--white);
+    padding: 0.5rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.offer-content h3 {
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+}
+
+.offer-content p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.testimonials {
+    background: var(--white);
+    padding: 2.5rem 0;
+    margin-top: 2.5rem;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.testimonial-card {
+    background: var(--secondary);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+}
+
+.stars {
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+}
+
+.testimonial-text {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.testimonial-author {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+footer {
+    background: var(--text-main);
+    color: var(--white);
+    padding: 2.5rem 0 1rem;
+    margin-top: 3rem;
+}
+
+.footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-section h4 {
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section a {
+    font-size: 0.85rem;
+    color: #D1D5DB;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.4rem;
+    transition: color 0.25s ease;
+}
+
+.footer-section a:hover {
+    color: var(--primary);
+}
+
+.footer-bottom {
+    border-top: 1px solid #374151;
+    padding-top: 1.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #9CA3AF;
+}
+
+@media (max-width: 900px) {
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .hero h1 {
+        font-size: 1.6rem;
+    }
+
+    .cta-group {
+        flex-direction: column;
+    }
+
+    .location-input {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    html {
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 2.5rem 1.25rem;
+    }
+
+    .hero h1 {
+        font-size: 1.4rem;
+    }
+
+    .restaurants-grid,
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .offer-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}

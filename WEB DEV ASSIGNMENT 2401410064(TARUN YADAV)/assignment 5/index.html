@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie – Food Delivery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E55A2B;
+            --secondary: #F7F7F7;
+            --text-main: #1A1A1A;
+            --text-muted: #6B7280;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+            --radius: 12px;
+            --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            background-color: var(--secondary);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: 1rem;
+            top: -40px;
+            padding: 0.5rem 0.75rem;
+            background: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 999px;
+            font-size: 0.875rem;
+        }
+
+        .skip-link:focus {
+            top: 1rem;
+        }
+
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            color: var(--primary);
+        }
+
+        .search {
+            flex: 1;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 0.6rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: #f9fafb;
+            font-size: 0.9rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            text-decoration: none;
+            color: var(--text-muted);
+            padding: 0.35rem 0.5rem;
+            border-radius: 999px;
+            transition: color 0.25s ease, background-color 0.25s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--secondary);
+            color: var(--text-main);
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%);
+            color: var(--white);
+            padding: 3.5rem 1.25rem;
+            text-align: center;
+        }
+
+        .hero-inner {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 0.95rem;
+            margin-bottom: 1.75rem;
+            opacity: 0.95;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .location-input {
+            padding: 0.7rem 1rem;
+            border-radius: 999px;
+            border: none;
+            font-size: 0.9rem;
+            min-width: 200px;
+        }
+
+        .btn-primary {
+            padding: 0.7rem 1.4rem;
+            border-radius: 999px;
+            border: none;
+            background: var(--white);
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.75rem;
+        }
+
+        .categories {
+            background: var(--white);
+            padding: 2.5rem 0;
+            margin-top: 2.5rem;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .category-card {
+            background: var(--secondary);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .category-card:hover {
+            background: var(--border);
+            transform: translateY(-2px);
+        }
+
+        .category-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 0.75rem;
+            display: block;
+        }
+
+        .category-card h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .restaurants-section {
+            padding: 2.5rem 0;
+        }
+
+        .restaurants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .restaurant-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: all 0.25s ease;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .restaurant-thumb {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .restaurant-body {
+            padding: 1.25rem;
+        }
+
+        .restaurant-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .restaurant-cuisine {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .restaurant-rating {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.9rem;
+        }
+
+        .btn-outline {
+            width: 100%;
+            padding: 0.6rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .offers-section {
+            padding: 2.5rem 0;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .offer-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary);
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .offer-badge {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.5rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .offer-content h3 {
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .offer-content p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .testimonials {
+            background: var(--white);
+            padding: 2.5rem 0;
+            margin-top: 2.5rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .testimonial-card {
+            background: var(--secondary);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+        }
+
+        .stars {
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .testimonial-text {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        footer {
+            background: var(--text-main);
+            color: var(--white);
+            padding: 2.5rem 0 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            font-size: 0.85rem;
+            color: #D1D5DB;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.4rem;
+            transition: color 0.25s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #9CA3AF;
+        }
+
+        @media (max-width: 900px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .cta-group {
+                flex-direction: column;
+            }
+
+            .location-input {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            html {
+                font-size: 14px;
+            }
+
+            .hero {
+                padding: 2.5rem 1.25rem;
+            }
+
+            .hero h1 {
+                font-size: 1.4rem;
+            }
+
+            .restaurants-grid,
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .offer-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+    <div class="header-inner">
+        <div class="logo">foodie</div>
+
+        <form class="search" aria-label="Search restaurants">
+            <input type="text" placeholder="Search restaurants or food…">
+        </form>
+
+        <nav aria-label="Main navigation">
+            <a href="#menu">Menu</a>
+            <a href="#restaurants">Restaurants</a>
+            <a href="#offers">Offers</a>
+            <a href="#account">Account</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <section class="hero">
+        <div class="hero-inner">
+            <h1>Delicious food, delivered to you</h1>
+            <p>Order from your favorite restaurants and get your meal delivered fast, fresh, and hot.</p>
+            <div class="cta-group">
+                <input type="text" placeholder="Enter your location" class="location-input">
+                <button class="btn-primary">Order Now</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Browse by Category</h2>
+            <div class="category-grid">
+                <article class="category-card" id="menu">
+                    <img src="https://images.unsplash.com/photo-1585521572913-3f2c6cd471f5?w=200&h=200&fit=crop" alt="Indian cuisine" class="category-image">
+                    <h3>Indian</h3>
+                </article>
+                <article class="category-card">
+                    <img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=200&h=200&fit=crop" alt="Pizza" class="category-image">
+                    <h3>Pizza</h3>
+                </article>
+                <article class="category-card">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&h=200&fit=crop" alt="Burgers" class="category-image">
+                    <h3>Burgers</h3>
+                </article>
+                <article class="category-card">
+                    <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=200&h=200&fit=crop" alt="Sushi" class="category-image">
+                    <h3>Sushi</h3>
+                </article>
+                <article class="category-card">
+                    <img src="https://images.unsplash.com/photo-1606471191009-63159b92620f?w=200&h=200&fit=crop" alt="Chinese food" class="category-image">
+                    <h3>Chinese</h3>
+                </article>
+                <article class="category-card">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200&h=200&fit=crop" alt="Desserts" class="category-image">
+                    <h3>Desserts</h3>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="restaurants-section">
+        <div class="container">
+            <h2 class="section-title">Featured Restaurants</h2>
+            <div class="restaurants-grid" id="restaurants">
+                <article class="restaurant-card">
+                    <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&h=300&fit=crop" alt="Pizza Palace restaurant" class="restaurant-thumb">
+                    <div class="restaurant-body">
+                        <h3 class="restaurant-name">Pizza Palace</h3>
+                        <p class="restaurant-cuisine">Pizza, Italian</p>
+                        <p class="restaurant-rating">⭐ 4.8 • 30 min • Free delivery</p>
+                        <button class="btn-outline">Order Now</button>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop" alt="Burger Hub restaurant" class="restaurant-thumb">
+                    <div class="restaurant-body">
+                        <h3 class="restaurant-name">Burger Hub</h3>
+                        <p class="restaurant-cuisine">Burgers, Fast Food</p>
+                        <p class="restaurant-rating">⭐ 4.6 • 25 min • $2 delivery</p>
+                        <button class="btn-outline">Order Now</button>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop" alt="Sushi World restaurant" class="restaurant-thumb">
+                    <div class="restaurant-body">
+                        <h3 class="restaurant-name">Sushi World</h3>
+                        <p class="restaurant-cuisine">Sushi, Japanese</p>
+                        <p class="restaurant-rating">⭐ 4.7 • 35 min • Free delivery</p>
+                        <button class="btn-outline">Order Now</button>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <img src="https://images.unsplash.com/photo-1585521572913-3f2c6cd471f5?w=400&h=300&fit=crop" alt="Spice Route restaurant" class="restaurant-thumb">
+                    <div class="restaurant-body">
+                        <h3 class="restaurant-name">Spice Route</h3>
+                        <p class="restaurant-cuisine">Indian, Curry</p>
+                        <p class="restaurant-rating">⭐ 4.5 • 40 min • Free delivery</p>
+                        <button class="btn-outline">Order Now</button>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <img src="https://images.unsplash.com/photo-1606471191009-63159b92620f?w=400&h=300&fit=crop" alt="Dragon Express restaurant" class="restaurant-thumb">
+                    <div class="restaurant-body">
+                        <h3 class="restaurant-name">Dragon Express</h3>
+                        <p class="restaurant-cuisine">Chinese, Asian</p>
+                        <p class="restaurant-rating">⭐ 4.4 • 28 min • $1 delivery</p>
+                        <button class="btn-outline">Order Now</button>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop" alt="Sweet Bakes restaurant" class="restaurant-thumb">
+                    <div class="restaurant-body">
+                        <h3 class="restaurant-name">Sweet Bakes</h3>
+                        <p class="restaurant-cuisine">Bakery, Desserts</p>
+                        <p class="restaurant-rating">⭐ 4.9 • 20 min • Free delivery</p>
+                        <button class="btn-outline">Order Now</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="offers-section">
+        <div class="container">
+            <h2 class="section-title">Special Offers</h2>
+            <div class="offers-grid" id="offers">
+                <article class="offer-card">
+                    <div class="offer-badge">30% OFF</div>
+                    <div class="offer-content">
+                        <h3>Get 30% OFF on your first order!</h3>
+                        <p>Use code FIRST30 at checkout</p>
+                    </div>
+                </article>
+
+                <article class="offer-card">
+                    <div class="offer-badge">FREE</div>
+                    <div class="offer-content">
+                        <h3>Free delivery on orders above $20</h3>
+                        <p>No code needed. Valid on all restaurants</p>
+                    </div>
+                </article>
+
+                <article class="offer-card">
+                    <div class="offer-badge">BUY 1 GET 1</div>
+                    <div class="offer-content">
+                        <h3>Buy 1 Get 1 Free on Burgers</h3>
+                        <p>Every Friday at participating restaurants</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonials-grid">
+                <article class="testimonial-card">
+                    <p class="stars">⭐⭐⭐⭐⭐</p>
+                    <p class="testimonial-text">"Foodie makes ordering food so easy and quick! The delivery is always on time and the food is hot."</p>
+                    <p class="testimonial-author">— Sarah M.</p>
+                </article>
+
+                <article class="testimonial-card">
+                    <p class="stars">⭐⭐⭐⭐⭐</p>
+                    <p class="testimonial-text">"Great selection of restaurants and amazing offers. Highly recommend to all food lovers!"</p>
+                    <p class="testimonial-author">— James L.</p>
+                </article>
+
+                <article class="testimonial-card">
+                    <p class="stars">⭐⭐⭐⭐⭐</p>
+                    <p class="testimonial-text">"The app is super user-friendly and the customer support is fantastic. Love Foodie!"</p>
+                    <p class="testimonial-author">— Priya S.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Track Order</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 foodie. Hungry? We got you covered.</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

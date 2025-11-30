@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+:root {
+    --primary-bg-color: #f5f7fb;
+    --header-footer-bg: #ffffff;
+    --primary-text-color: #222831;
+    --accent-color: #5c6ac4;
+    --accent-hover: #3949ab;
+    --border-color: #d0d7e2;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--primary-bg-color);
+    color: var(--primary-text-color);
+    line-height: 1.6;
+}
+
+header,
+main,
+footer {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.25rem;
+}
+
+header {
+    background-color: var(--header-footer-bg);
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+footer {
+    text-align: center;
+    margin-top: 1.875rem;
+    font-size: 0.9rem;
+    color: #777;
+}
+
+h1,
+h2 {
+    color: #000;
+}
+
+.tagline {
+    margin: 0.25rem 0 0.75rem;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+nav {
+    background-color: var(--accent-color);
+    padding: 0.625rem;
+    border-radius: 0.3125rem;
+    text-align: center;
+    margin-top: 0.9375rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0.625rem 0.9375rem;
+    margin: 0 0.3125rem;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease, transform 0.3s ease, color 0.3s ease;
+}
+
+nav a:hover {
+    background-color: var(--accent-hover);
+    border-radius: 0.3125rem;
+    transform: translateY(-2px);
+}
+
+/* Sections */
+section {
+    background-color: #ffffff;
+    margin: 1.25rem 0;
+    padding: 1.5625rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    box-shadow: 0 0.125rem 0.3125rem rgba(0, 0, 0, 0.05);
+}
+
+/* Hero section using Flexbox */
+.hero-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.hero-text h2 {
+    margin-top: 0;
+}
+
+.hero-role {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 0.5rem 0 1rem;
+    animation: roleColorChange 4s linear infinite;
+}
+
+.hero-image-wrapper {
+    flex: 0 0 40%;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 50%;
+    border: 0.1875rem solid var(--border-color);
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.15);
+    animation: floatImage 3s ease-in-out infinite;
+}
+
+/* About image */
+#about img {
+    border-radius: 50%;
+    border: 3px solid var(--border-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: block;
+    margin: 0 auto 0.9375rem;
+    max-width: 150px;
+}
+
+/* Grid layout for skills and projects */
+.skills-grid,
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* Card styles with hover transform and color change */
+.card {
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    background-color: #ffffff;
+    box-shadow: 0 0.125rem 0.3125rem rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.375rem 0.75rem rgba(0, 0, 0, 0.15);
+    border-color: var(--accent-color);
+    background-color: #eef1f8;
+}
+
+/* Table styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.9375rem;
+}
+
+th,
+td {
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+th {
+    background-color: #eef1f8;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: var(--primary-bg-color);
+}
+
+tr {
+    transition: background-color 0.3s ease;
+}
+
+tr:hover {
+    background-color: #eef1f8;
+}
+
+/* Buttons */
+button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.3125rem;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* Form inputs */
+input,
+textarea {
+    width: calc(100% - 1.25rem);
+    padding: 0.625rem;
+    margin-top: 0.3125rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.25rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Back to top link */
+.back-to-top {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    background-color: var(--accent-color);
+    color: white;
+    padding: 0.625rem 0.9375rem;
+    border-radius: 0.3125rem;
+    text-decoration: none;
+    box-shadow: 0 0.125rem 0.3125rem rgba(0, 0, 0, 0.2);
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.back-to-top:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+/* Simple keyframe animations */
+@keyframes roleColorChange {
+    0% { color: #5c6ac4; }
+    50% { color: #3949ab; }
+    100% { color: #5c6ac4; }
+}
+
+@keyframes floatImage {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
+}
+
+/* Basic responsiveness */
+@media (max-width: 768px) {
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image-wrapper {
+        flex: 0 0 auto;
+    }
+}
